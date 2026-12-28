@@ -241,6 +241,9 @@ dialog{background:#f7fbff;color:#173756;border-color:#789eba}input,textarea,sele
   .cover .swoosh{order:9}
   .page-bloom.farewell-br{display:none}
 }
+.pill,.confirm-links a{color:#173d63;border:1px solid #457296;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:.3em 1.8em;font-size:clamp(.9rem,3.8cqw,1.2rem);text-decoration:none;background:transparent;transition:background .2s,color .2s}
+.pill:hover,.confirm-links a:hover{background:#173d63;color:#f4fbff}
+.confirm-links{margin-top:18px}
 
 </style>
 </head>
@@ -420,19 +423,6 @@ dialog{background:#f7fbff;color:#173756;border-color:#789eba}input,textarea,sele
     <span class="icon drawing map-pin" aria-hidden="true"><i></i></span>
     <a id="map" class="pill" target="_blank" rel="noopener noreferrer">Ubicación</a>
     <p class="time-again" id="venue-time" hidden=""></p>
-  </section>
-  <section class="panel gift-block" aria-label="Regalos">
-    <svg class="page-bloom gift-tr" viewBox="0 0 100 100" aria-hidden="true">
-      <g fill="none" stroke-linecap="round">
-        <path d="M102 18 C76 26, 56 42, 42 62" stroke="#184a6e" stroke-width="3"/>
-      </g>
-      <use href="#sakura-bud" x="58" y="48" width="20" height="20" transform="rotate(148 68 58)"/>
-      <use href="#sakura-side" x="12" y="28" width="58" height="58" transform="rotate(-12 41 57)"/>
-    </svg>
-    <h2 class="heading">Regalos</h2>
-    <span class="icon drawing gift-box" aria-hidden="true"><i></i></span>
-    <p id="gifts" class="note" hidden=""></p>
-    <span class="gift-heart" aria-hidden="true">♡</span>
   </section>
   <section class="panel rsvp-block" id="attendance" hidden="" aria-label="Asistencia">
     <h2 class="heading">Confirmar<br>asistencia</h2>
@@ -644,7 +634,6 @@ function render() {
   setText('venue-time', data.time && `${data.time} h`);
   setText('venue', [data.venue, data.address].filter(Boolean).join('\n'));
   setText('message', data.message);
-  setText('gifts', data.gifts);
   setText('rsvp-note', data.rsvpNote);
   setText('dress', data.dress);
   setText('closing', data.closing);
